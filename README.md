@@ -319,3 +319,13 @@ All three lines expose the public file API and data permission contracts; consum
 - Larger or non-markable streams receive full detection and may advance; the buffering threshold does not reject them or truncate container inspection. Late JAR/Office metadata is inspected.
 - `detectContentMimeType(UploadFile)` ignores the filename and closes the stream it obtains; read failures remain IOExceptions.
 - Baselines: 1.0.x / Tika 2.9.4, 2.0.x / Tika 3.3.1, 3.0.x / Tika 3.3.2. On JDK 17/21, run `bash ./mvnw -Ptika4-compatibility clean verify` to verify Tika 4.0.0 and its POM-packaged standard parsers with the same 90% coverage gate. This profile does not support JDK 8 or change the default publication baseline.
+
+## Data permissions only
+
+Use `io.github.easy4j:validation-datascope-api:3.0.x.20260630-SNAPSHOT` for `@RequiresDataPermissions`,
+`RequiresDataPermissionsValidator` and `DataScopeProvider` without the file and regex engines.
+The full library depends on this API and retains its validation providers and regular expressions.
+Keep both artifacts on the same release line. A manually assembled classpath needs the API JAR as well.
+
+Build the API first with `bash ./mvnw -f validation-datascope-api/pom.xml clean install`,
+then run `bash ./mvnw clean verify` at the repository root.
