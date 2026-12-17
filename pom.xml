@@ -186,6 +186,11 @@
     </dependencyManagement>
     <!-- 项目依赖（dependencies） -->
     <dependencies>
+        <dependency>
+            <groupId>io.github.easy4j</groupId>
+            <artifactId>validation-datascope-api</artifactId>
+            <version>${project.version}</version>
+        </dependency>
         <!-- For Validation Api -->
         <dependency>
             <groupId>jakarta.validation</groupId>
