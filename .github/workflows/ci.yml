@@ -38,6 +38,9 @@ jobs:
           java-version: '8'
           cache: maven
 
+      - name: Verify and install the data permission API
+        run: bash ./mvnw -B --no-transfer-progress -f validation-datascope-api/pom.xml clean install
+
       - name: Build and verify with JaCoCo coverage gate
         env:
           TIKA_PROFILE: ${{ matrix.tika }}
@@ -53,7 +56,9 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: jacoco-coverage-${{ matrix.tika }}
-          path: target/site/jacoco
+          path: |
+            target/site/jacoco
+            validation-datascope-api/target/site/jacoco
           retention-days: 14
 
       - name: Upload surefire reports
@@ -61,5 +66,7 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: surefire-reports-${{ matrix.tika }}
-          path: target/surefire-reports
+          path: |
+            target/surefire-reports
+            validation-datascope-api/target/surefire-reports
           retention-days: 14

@@ -319,3 +319,13 @@ public class OrderRequest {
 - 大于 1 MiB 或不可 mark 的流执行完整检测，不因该缓冲阈值拒绝；位置可能前移。JAR/Office 元数据位于文件后部也参与检测。
 - `detectContentMimeType(UploadFile)` 忽略文件名，关闭组件自行获取的流；读取异常继续抛出 IOException。
 - 基线：1.0.x / Tika 2.9.4，2.0.x / Tika 3.3.1，3.0.x / Tika 3.3.2。JDK 17/21 可执行 `bash ./mvnw -Ptika4-compatibility clean verify`，验证 Tika 4.0.0 与 POM 类型的标准解析器包，90% 覆盖率门禁保持开启。该 profile 不适用于 JDK 8，也不改变默认发布依赖基线。
+
+## 单独使用数据权限校验
+
+只需要 `@RequiresDataPermissions`、`RequiresDataPermissionsValidator` 和 `DataScopeProvider`
+的应用可引入 `io.github.easy4j:validation-datascope-api:1.0.x.20260630-SNAPSHOT`，无需引入文件解析或正则引擎。
+完整校验库传递依赖同版本的数据权限 API，原有包名、注解和正则能力保留。
+手工组装类路径时还需加入同版本的 API JAR。
+
+本地构建先运行 `bash ./mvnw -f validation-datascope-api/pom.xml clean install`，
+再在仓库根目录运行 `bash ./mvnw clean verify`。

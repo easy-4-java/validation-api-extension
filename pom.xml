@@ -166,6 +166,11 @@
     </dependencyManagement>
     <dependencies>
         <dependency>
+            <groupId>io.github.easy4j</groupId>
+            <artifactId>validation-datascope-api</artifactId>
+            <version>${project.version}</version>
+        </dependency>
+        <dependency>
             <groupId>javax.validation</groupId>
             <artifactId>validation-api</artifactId>
         </dependency>
